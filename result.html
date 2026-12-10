@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="BASEBALL MBTI 테스트 결과를 확인해 보세요."
+    >
+
+    <title>BASEBALL MBTI | 테스트 결과</title>
+
+    <link rel="stylesheet" href="result.css">
+    <script src="result.js" defer></script>
+</head>
+
+<body class="result-page">
+
+
+    <!-- 상단 헤더 -->
+    <header class="result-header">
+
+        <div class="result-header-inner">
+
+            <a href="index.html" class="result-logo">
+                BASEBALL <span>MBTI</span>
+            </a>
+
+            <span class="header-label">YOUR RESULT</span>
+
+        </div>
+
+    </header>
+
+
+    <!-- 메인 콘텐츠 -->
+    <main class="result-container">
+
+
+        <!-- 결과 제목 -->
+        <section class="result-intro">
+
+            <p class="eyebrow">YOUR BASEBALL IDENTITY</p>
+
+            <h1>당신의 결과가 나왔습니다!</h1>
+
+            <p>
+                13개의 답변을 분석한<br>
+                나에게 어울리는 야구 포지션입니다.
+            </p>
+
+        </section>
+
+
+        <!-- 최종 포지션 -->
+        <section
+            class="winner-card"
+            id="winnerResult"
+            aria-live="polite"
+        >
+
+            <!-- result.js에서 결과 생성 -->
+
+        </section>
+
+
+        <!-- 동점 안내 -->
+        <p
+            id="tieNotice"
+            class="tie-notice"
+            aria-live="polite"
+        ></p>
+
+
+        <!-- 포지션별 점수 -->
+        <section class="score-section">
+
+            <div class="score-section-title">
+
+                <p class="eyebrow">POSITION SCORE</p>
+
+                <h2>포지션별 점수</h2>
+
+                <p>
+                    각 포지션이 획득한 점수를 비교해 보세요.
+                </p>
+
+            </div>
+
+
+            <div
+                id="scoreList"
+                class="score-list"
+            >
+
+                <!-- result.js에서 점수 목록 생성 -->
+
+            </div>
+
+
+            <p class="score-notice">
+                막대는 모든 포지션에 동일한 18점 기준으로 표시됩니다.
+                포지션마다 획득할 수 있는 최대 점수는 다릅니다.
+            </p>
+
+        </section>
+
+
+        <!-- 다시 테스트하기 -->
+        <section class="retry-section">
+
+            <h2>다른 포지션도 궁금하신가요?</h2>
+
+            <p>
+                다시 테스트하고 나에게 어울리는 포지션을 확인해 보세요.
+            </p>
+
+            <a href="index.html" class="retry-button">
+                다시 테스트하기
+                <span>↻</span>
+            </a>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- 하단 -->
+    <footer class="result-footer">
+
+        <p>BASEBALL MBTI</p>
+
+        <span>FIND YOUR BASEBALL IDENTITY</span>
+
+    </footer>
+
+
+</body>
+</html>

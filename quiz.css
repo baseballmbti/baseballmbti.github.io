@@ -1,0 +1,449 @@
+/* 기본 설정 */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --background: #080e17;
+    --card-background: #111c2a;
+    --card-hover: #19283a;
+    --point-color: #d8f36b;
+    --text-color: #f4f6f8;
+    --sub-color: #9aa8b8;
+    --border-color: rgba(255, 255, 255, 0.1);
+}
+
+
+/* 페이지 전체 */
+body {
+    font-family:
+        "Noto Sans KR",
+        "Malgun Gothic",
+        Arial,
+        sans-serif;
+
+    background: var(--background);
+    color: var(--text-color);
+
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+
+/* 상단 헤더 */
+.quiz-header {
+    width: 100%;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.quiz-header-inner {
+    max-width: 1100px;
+    height: 85px;
+
+    margin: 0 auto;
+    padding: 0 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.quiz-logo {
+    color: white;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    text-decoration: none;
+}
+
+.quiz-logo span {
+    color: var(--point-color);
+}
+
+.header-label {
+    color: var(--point-color);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+
+    border: 1px solid rgba(216, 243, 107, 0.4);
+    padding: 7px 12px;
+    border-radius: 5px;
+}
+
+
+/* 메인 영역 */
+.quiz-container {
+    max-width: 850px;
+    width: calc(100% - 40px);
+
+    margin: 0 auto;
+    padding: 65px 0 90px;
+}
+
+
+/* 제목 */
+.quiz-intro {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.eyebrow {
+    color: var(--point-color);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+
+    margin-bottom: 15px;
+}
+
+.quiz-intro h1 {
+    font-size: 38px;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+
+    margin-bottom: 18px;
+}
+
+.intro-description {
+    color: var(--sub-color);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+
+/* 진행률 영역 */
+.progress-section {
+    margin-bottom: 40px;
+}
+
+.progress-text {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 12px;
+}
+
+.progress-text span:first-child {
+    color: var(--sub-color);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.progress-text span:last-child {
+    color: var(--point-color);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.progress-track {
+    width: 100%;
+    height: 7px;
+
+    background: #263345;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+
+    background: var(--point-color);
+    border-radius: 20px;
+
+    transition: width 0.3s ease;
+}
+
+.progress-message {
+    color: var(--sub-color);
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+
+/* 질문 목록 */
+.question-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+
+/* 질문 카드 */
+.question-card {
+    background: var(--card-background);
+
+    border: 1px solid var(--border-color);
+    border-radius: 13px;
+
+    padding: 27px 30px;
+
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease;
+}
+
+.question-card.is-unanswered {
+    border-color: rgba(255, 120, 120, 0.75);
+}
+
+.question-number {
+    color: var(--point-color);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+
+    margin-bottom: 13px;
+}
+
+.question-title {
+    color: var(--text-color);
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.6;
+
+    margin-bottom: 23px;
+}
+
+
+/* 예 / 아니요 버튼 */
+.answer-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.answer-button {
+    min-height: 58px;
+
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+
+    background: #172435;
+    color: var(--text-color);
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    transition: all 0.2s ease;
+}
+
+.answer-button:hover {
+    background: var(--card-hover);
+    border-color: rgba(216, 243, 107, 0.6);
+}
+
+.answer-button:focus-visible {
+    outline: 3px solid var(--point-color);
+    outline-offset: 3px;
+}
+
+.answer-button[aria-pressed="true"] {
+    color: #11170a;
+    background: var(--point-color);
+    border-color: var(--point-color);
+    font-weight: 900;
+}
+
+.answer-label {
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.answer-korean {
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.answer-state {
+    min-height: 19px;
+    color: var(--sub-color);
+    font-size: 11px;
+    margin-top: 10px;
+}
+
+.question-card.is-answered .answer-state {
+    color: var(--point-color);
+}
+
+
+/* 결과 보기 영역 */
+.result-action {
+    margin-top: 55px;
+
+    padding: 35px 30px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #172638,
+            #101925
+        );
+
+    border: 1px solid rgba(216, 243, 107, 0.25);
+    border-radius: 14px;
+
+    text-align: center;
+}
+
+.result-action-text h2 {
+    font-size: 22px;
+    font-weight: 900;
+    margin-bottom: 10px;
+}
+
+.result-action-text p {
+    color: var(--sub-color);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.result-button {
+    width: 100%;
+    max-width: 350px;
+
+    min-height: 60px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: var(--point-color);
+    color: #10170a;
+
+    font-size: 16px;
+    font-weight: 900;
+
+    cursor: pointer;
+
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+
+    transition: all 0.2s ease;
+}
+
+.result-button:not(:disabled):hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(216, 243, 107, 0.2);
+}
+
+.result-button:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 4px;
+}
+
+.result-button:disabled {
+    background: #46523a;
+    color: #9eaa83;
+    cursor: not-allowed;
+}
+
+.result-button span {
+    font-size: 20px;
+}
+
+.result-notice {
+    color: var(--sub-color);
+    font-size: 11px;
+    margin-top: 15px;
+}
+
+
+/* 하단 */
+.quiz-footer {
+    border-top: 1px solid var(--border-color);
+
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.quiz-footer p {
+    color: white;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.quiz-footer span {
+    color: var(--sub-color);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+
+/* 모바일 */
+@media (max-width: 600px) {
+
+    .quiz-header-inner {
+        height: 70px;
+        padding: 0 18px;
+    }
+
+    .quiz-logo {
+        font-size: 18px;
+    }
+
+    .header-label {
+        font-size: 9px;
+        padding: 6px 9px;
+    }
+
+    .quiz-container {
+        width: calc(100% - 30px);
+        padding: 45px 0 65px;
+    }
+
+    .quiz-intro {
+        margin-bottom: 35px;
+    }
+
+    .quiz-intro h1 {
+        font-size: 29px;
+    }
+
+    .intro-description {
+        font-size: 13px;
+    }
+
+    .question-list {
+        gap: 14px;
+    }
+
+    .question-card {
+        padding: 22px 18px;
+    }
+
+    .question-title {
+        font-size: 16px;
+    }
+
+    .answer-button {
+        min-height: 53px;
+        gap: 6px;
+    }
+
+    .answer-korean {
+        font-size: 14px;
+    }
+
+    .result-action {
+        margin-top: 40px;
+        padding: 30px 18px;
+    }
+
+    .result-action-text h2 {
+        font-size: 19px;
+    }
+}
